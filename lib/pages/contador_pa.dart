@@ -52,6 +52,10 @@ class _ContadorCarregamentosPageState extends State<ContadorCarregamentosPage> {
       contadores[linha] = contadores[linha]! + 1;
     });
     _salvarDado(linha, contadores[linha]!);
+
+    Future.microtask(() {
+      _registrarTempoReal(linha);
+    });
   }
 
   void _decrementar(String linha) {
@@ -145,7 +149,10 @@ class _ContadorCarregamentosPageState extends State<ContadorCarregamentosPage> {
         ).showSnackBar(SnackBar(content: Text('$tipo salvo com sucesso!')));
 
         final prefs = await SharedPreferences.getInstance();
-        prefs.setInt(tipo, 0);
+        await prefs.setInt(tipo, 0);
+        setState(() {
+          contadores[tipo] = 0;
+        });
       } else {
         throw Exception('Erro no server ${response.statusCode}');
       }
@@ -156,6 +163,22 @@ class _ContadorCarregamentosPageState extends State<ContadorCarregamentosPage> {
         context,
       ).showSnackBar(SnackBar(content: Text('Erro no app $e')));
     }
+  }
+
+  Future<void> _registrarTempoReal(String tipo) async {
+    final dados = {
+      'data': DateTime.now().toIso8601String(),
+      'tipo_carga': tipo,
+    };
+    final uri = Uri.parse('${api()}/post_beneficiamento_rt');
+
+    try {
+      await post(
+        uri,
+        headers: {"content-type": "application/json"},
+        body: jsonEncode(dados),
+      );
+    } catch (_) {}
   }
 
   void _salvarTudo() async {

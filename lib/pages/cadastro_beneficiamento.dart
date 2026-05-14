@@ -105,7 +105,6 @@ class _CadastroBeneficiamentoState extends State<CadastroBeneficiamento> {
           onPressed: () async {
             _postTudo(linhas);
             double progresso = 0;
-            String status = 'Iniciando...';
             showDialog(
               context: context,
               barrierDismissible: false,
@@ -137,7 +136,6 @@ class _CadastroBeneficiamentoState extends State<CadastroBeneficiamento> {
               },
 
               onStatus: (s) {
-                status = s;
                 (context as Element).markNeedsBuild();
               },
             );

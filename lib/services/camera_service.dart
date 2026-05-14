@@ -49,4 +49,15 @@ class CameraService {
 
     return imagensSalvas;
   }
+
+  Future<File?> escolherUmaFoto() async {
+    final pickedFile = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 70,
+    );
+    if (pickedFile != null) {
+      return await _salvarImagem(pickedFile);
+    }
+    return null;
+  }
 }

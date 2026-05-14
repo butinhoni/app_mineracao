@@ -4,6 +4,7 @@ import 'package:app_campo_mdc/pages/config.dart';
 import 'package:app_campo_mdc/pages/contador_escavadeira.dart';
 import 'package:app_campo_mdc/pages/contador_home.dart';
 import 'package:app_campo_mdc/pages/home_page.dart';
+import 'package:app_campo_mdc/pages/producao.dart';
 import 'package:flutter/material.dart';
 import 'package:app_campo_mdc/pages/viagens.dart';
 import 'package:app_campo_mdc/pages/contador_pa.dart';
@@ -54,6 +55,7 @@ class MyApp extends StatelessWidget {
         '/carregamentos/config': (context) => ConfiguracoesPage(),
         '/carregamentos/pa': (context) => ContadorCarregamentosPage(),
         '/carregamentos/escavadeira': (context) => ContadorEscavadeiraPage(),
+        '/producao/cadastro': (context) => ProducaoPage(),
       },
     );
   }
